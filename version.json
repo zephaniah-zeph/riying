@@ -1,6 +1,6 @@
 {
-  "version": "2.6.0",
-  "versionCode": 14,
-  "notes": "四宫格搬入我的 · 顶栏不折行 · 我的页排版收整",
+  "version": "2.6.1",
+  "versionCode": 15,
+  "notes": "检查更新源切到 GitHub Pages；其余同 2.6.0",
   "url": "https://zephaniah-zeph.github.io/riying/download/"
 }

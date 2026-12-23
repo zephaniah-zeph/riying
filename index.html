@@ -7970,7 +7970,7 @@ window.DEFAULT_APP_EDITION = 'user'; try { localStorage.setItem('p_calendar_save
 
 <script>
 /* ============ V8.5 检查软件更新 ============ */
-window.__APP_VERSION__ = '2.6.0';
+window.__APP_VERSION__ = '2.6.1';
 (function () {
   function cmpVer(a, b) {
     var pa = (a || '0').split('.').map(Number);
@@ -8037,7 +8037,7 @@ window.__APP_VERSION__ = '2.6.0';
       about.className = 'luxury-card p-5 sm:p-6 space-y-3';
       about.innerHTML = '<div class="flex items-center justify-between gap-3">' +
         '<div><h3 class="text-sm sm:text-base font-black text-stone-900">ℹ️ 关于日盈</h3>' +
-        '<p class="text-[12.5px] text-stone-500 mt-0.5">当前版本 v<span id="riyingVerText">' + (window.__APP_VERSION__ || '2.6.0') + '</span> · 账目数据仅存本机</p></div>' +
+        '<p class="text-[12.5px] text-stone-500 mt-0.5">当前版本 v<span id="riyingVerText">' + (window.__APP_VERSION__ || '2.6.1') + '</span> · 账目数据仅存本机</p></div>' +
         '<button id="btnCheckUpdate" type="button" class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs font-black shrink-0 whitespace-nowrap">检查更新</button></div>' +
         '<div id="updateResultBox" class="hidden text-[12.5px] font-bold px-3 py-2.5 rounded-xl"></div>';
       cards[cards.length - 1].after(about);

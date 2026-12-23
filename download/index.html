@@ -1,184 +1,184 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>日盈 · 安卓版下载</title>
-<meta name="theme-color" content="#14110F" />
-<link rel="icon" href="../icons/icon-192.png" />
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  :root{
-    --ink:#14110F; --card:#1D1915; --card2:#252018;
-    --gold:#C9A227; --gold-l:#E3C463; --paper:#F7F3EA; --dim:#8E857A;
-  }
-  body{
-    background:var(--ink); color:var(--paper); min-height:100vh;
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    padding:0 20px calc(40px + env(safe-area-inset-bottom));
-    display:flex; flex-direction:column; align-items:center;
-    background-image:radial-gradient(circle at 50% -10%,rgba(201,162,39,.18),transparent 55%);
-  }
-  .wrap{width:100%;max-width:430px}
-  .hero{text-align:center;padding:52px 0 30px}
-  .icon{
-    width:104px;height:104px;border-radius:26px;margin:0 auto 20px;
-    box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.28);
-    display:block;
-  }
-  h1{font-size:30px;font-weight:800;letter-spacing:2px}
-  .sub{margin-top:9px;color:var(--dim);font-size:13.5px;letter-spacing:.3px}
-  .badges{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-  .badge{
-    font-size:11.5px;padding:5px 11px;border-radius:999px;
-    background:rgba(201,162,39,.12);color:var(--gold-l);
-    border:1px solid rgba(201,162,39,.25);font-weight:600;
-  }
-
-  .btn-dl{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    width:100%;margin-top:34px;padding:19px 20px;border-radius:18px;
-    background:linear-gradient(135deg,var(--gold-l),var(--gold) 60%,#A8871C);
-    color:#161206;font-size:17.5px;font-weight:800;text-decoration:none;
-    box-shadow:0 12px 30px rgba(201,162,39,.28),inset 0 1px 0 rgba(255,255,255,.45);
-    transition:transform .12s ease,box-shadow .12s ease;border:0;
-  }
-  .btn-dl:active{transform:scale(.975);box-shadow:0 6px 16px rgba(201,162,39,.22)}
-  .btn-test{
-    display:flex;align-items:center;justify-content:center;
-    width:100%;margin-top:12px;padding:14px 20px;border-radius:18px;
-    background:rgba(122,162,83,.16);color:#CDE078;font-size:14px;font-weight:700;
-    text-decoration:none;border:1px solid rgba(122,162,83,.4);
-    transition:transform .12s ease;
-  }
-  .btn-test:active{transform:scale(.98)}
-  .meta{text-align:center;color:var(--dim);font-size:12px;margin-top:12px;line-height:1.7}
-
-  .card{
-    background:var(--card);border:1px solid rgba(255,255,255,.06);
-    border-radius:18px;padding:22px 20px;margin-top:18px;
-  }
-  .card h2{
-    font-size:14px;font-weight:800;color:var(--gold-l);
-    letter-spacing:.6px;margin-bottom:16px;display:flex;align-items:center;gap:8px;
-  }
-  .steps{list-style:none;counter-reset:s}
-  .steps li{
-    counter-increment:s;position:relative;padding-left:38px;
-    font-size:14.5px;line-height:1.62;color:#DCD5C8;margin-bottom:16px;
-  }
-  .steps li:last-child{margin-bottom:0}
-  .steps li::before{
-    content:counter(s);position:absolute;left:0;top:1px;
-    width:25px;height:25px;border-radius:50%;
-    background:rgba(201,162,39,.15);color:var(--gold-l);
-    font-size:12.5px;font-weight:800;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .steps b{color:#fff;font-weight:700}
-  .tip{
-    margin-top:14px;padding:13px 15px;border-radius:12px;
-    background:rgba(201,162,39,.08);border-left:3px solid var(--gold);
-    font-size:13px;line-height:1.65;color:#CFC7B8;
-  }
-  .tip b{color:var(--gold-l)}
-  .alt{
-    margin-top:18px;padding:18px 20px;border-radius:18px;
-    background:var(--card2);border:1px dashed rgba(255,255,255,.13);
-    text-align:center;
-  }
-  .alt p{font-size:13px;color:var(--dim);line-height:1.7}
-  .alt a{color:var(--gold-l);text-decoration:none;font-weight:700;border-bottom:1px solid rgba(201,162,39,.4)}
-  footer{margin-top:30px;text-align:center;color:#5C574F;font-size:11.5px;line-height:1.9}
-
-  .wx-mask{
-    display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);
-    z-index:99;padding:26px;align-items:flex-start;justify-content:center;
-  }
-  .wx-mask.on{display:flex}
-  .wx-box{
-    background:var(--paper);color:#231F1A;border-radius:18px;
-    padding:26px 22px;max-width:340px;margin-top:38px;text-align:center;
-  }
-  .wx-box .arw{font-size:34px;line-height:1;margin-bottom:12px}
-  .wx-box h3{font-size:16.5px;margin-bottom:10px}
-  .wx-box p{font-size:13.5px;line-height:1.7;color:#5A5147}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <div class="hero">
-    <img class="icon" src="../icons/icon-192.png" alt="日盈" />
-    <h1>日盈</h1>
-    <div class="sub">只填生活费 · 每天净赚 · 积少成多</div>
-    <div class="badges">
-      <span class="badge">安卓 7.0+</span>
-      <span class="badge">v2.6.0</span>
-      <span class="badge">345 KB</span>
-      <span class="badge">零联网权限</span>
-    </div>
-  </div>
-
-  <a class="btn-dl" id="dlBtn" href="../dl/riying-2.6.0.apk" download="日盈_v2.6.0.apk">
-    ⬇️ 下载日盈（正式版）
-  </a>
-  <div class="meta">已数字签名 · 无广告 · 不联网 · 账目只存本机</div>
-
-  <div class="card">
-    <h2>📲 小米 / 红米 安装步骤</h2>
-    <ol class="steps">
-      <li>点上面的按钮下载，完成后在<b>通知栏</b>或<b>「文件管理 → 下载」</b>里点击 apk 文件。</li>
-      <li>系统提示「禁止安装未知来源应用」→ 点 <b>「设置」→ 允许来自此来源</b>，再返回继续安装。</li>
-      <li>如果提示<b>「应用未经安全检测」</b>或按钮是灰的：去「设置 → 应用设置 → <b>纯净模式</b>」关闭，然后重新安装。</li>
-    </ol>
-    <div class="tip">
-      <b>为什么要关纯净模式？</b>小米的纯净模式只允许装应用商店里的软件。日盈是个人签名的小软件，不在商店里，手动放行一次即可。
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>⚡ 付款感应记账（安卓独享）</h2>
-    <ol class="steps" style="counter-reset:none">
-      <li>安装后进「我的 → 智能记账与提醒设置」开启<b>付款感应</b>。</li>
-      <li>系统会带你去开<b>「通知使用权」</b>——必须由你亲手开启，这是安卓的安全要求，日盈只提取金额数字，不读你的聊天内容。</li>
-      <li>之后每次微信/支付宝付款，日盈会<b>自动弹出确认卡</b>，一键入账。晚间还有定时提醒帮你收尾。</li>
-    </ol>
-    <div class="tip">
-      <b>隐私承诺：</b>金额解析全部在手机本地完成，商户名与卡号尾号自动脱敏，任何数据都不上传。验证码类通知直接拦截。
-    </div>
-  </div>
-
-  <div class="alt">
-    <p>iPhone 用户 & 不想装 APK？<br>
-      <a href="../index.html">打开网页版 →</a>
-    </p>
-  </div>
-
-  <footer>
-    个人自制 · 仅供自己和朋友使用<br>
-    © 2026 日盈
-  </footer>
-</div>
-
-<div class="wx-mask" id="wxMask">
-  <div class="wx-box">
-    <div class="arw">↗</div>
-    <h3>请用浏览器打开</h3>
-    <p>微信里不能直接下载安装包。<br>请点右上角「···」→ <b>在浏览器打开</b>，再点下载按钮。</p>
-  </div>
-</div>
-
-<script>
-  if (/MicroMessenger/i.test(navigator.userAgent)) {
-    var m = document.getElementById('wxMask');
-    m.classList.add('on');
-    m.addEventListener('click', function () { m.classList.remove('on'); });
-    document.getElementById('dlBtn').addEventListener('click', function (e) {
-      e.preventDefault();
-      m.classList.add('on');
-    });
-  }
-</script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>日盈 · 安卓版下载</title>
+<meta name="theme-color" content="#14110F" />
+<link rel="icon" href="../icons/icon-192.png" />
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --ink:#14110F; --card:#1D1915; --card2:#252018;
+    --gold:#C9A227; --gold-l:#E3C463; --paper:#F7F3EA; --dim:#8E857A;
+  }
+  body{
+    background:var(--ink); color:var(--paper); min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:0 20px calc(40px + env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; align-items:center;
+    background-image:radial-gradient(circle at 50% -10%,rgba(201,162,39,.18),transparent 55%);
+  }
+  .wrap{width:100%;max-width:430px}
+  .hero{text-align:center;padding:52px 0 30px}
+  .icon{
+    width:104px;height:104px;border-radius:26px;margin:0 auto 20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.28);
+    display:block;
+  }
+  h1{font-size:30px;font-weight:800;letter-spacing:2px}
+  .sub{margin-top:9px;color:var(--dim);font-size:13.5px;letter-spacing:.3px}
+  .badges{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .badge{
+    font-size:11.5px;padding:5px 11px;border-radius:999px;
+    background:rgba(201,162,39,.12);color:var(--gold-l);
+    border:1px solid rgba(201,162,39,.25);font-weight:600;
+  }
+
+  .btn-dl{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;margin-top:34px;padding:19px 20px;border-radius:18px;
+    background:linear-gradient(135deg,var(--gold-l),var(--gold) 60%,#A8871C);
+    color:#161206;font-size:17.5px;font-weight:800;text-decoration:none;
+    box-shadow:0 12px 30px rgba(201,162,39,.28),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .12s ease,box-shadow .12s ease;border:0;
+  }
+  .btn-dl:active{transform:scale(.975);box-shadow:0 6px 16px rgba(201,162,39,.22)}
+  .btn-test{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;margin-top:12px;padding:14px 20px;border-radius:18px;
+    background:rgba(122,162,83,.16);color:#CDE078;font-size:14px;font-weight:700;
+    text-decoration:none;border:1px solid rgba(122,162,83,.4);
+    transition:transform .12s ease;
+  }
+  .btn-test:active{transform:scale(.98)}
+  .meta{text-align:center;color:var(--dim);font-size:12px;margin-top:12px;line-height:1.7}
+
+  .card{
+    background:var(--card);border:1px solid rgba(255,255,255,.06);
+    border-radius:18px;padding:22px 20px;margin-top:18px;
+  }
+  .card h2{
+    font-size:14px;font-weight:800;color:var(--gold-l);
+    letter-spacing:.6px;margin-bottom:16px;display:flex;align-items:center;gap:8px;
+  }
+  .steps{list-style:none;counter-reset:s}
+  .steps li{
+    counter-increment:s;position:relative;padding-left:38px;
+    font-size:14.5px;line-height:1.62;color:#DCD5C8;margin-bottom:16px;
+  }
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;
+    width:25px;height:25px;border-radius:50%;
+    background:rgba(201,162,39,.15);color:var(--gold-l);
+    font-size:12.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps b{color:#fff;font-weight:700}
+  .tip{
+    margin-top:14px;padding:13px 15px;border-radius:12px;
+    background:rgba(201,162,39,.08);border-left:3px solid var(--gold);
+    font-size:13px;line-height:1.65;color:#CFC7B8;
+  }
+  .tip b{color:var(--gold-l)}
+  .alt{
+    margin-top:18px;padding:18px 20px;border-radius:18px;
+    background:var(--card2);border:1px dashed rgba(255,255,255,.13);
+    text-align:center;
+  }
+  .alt p{font-size:13px;color:var(--dim);line-height:1.7}
+  .alt a{color:var(--gold-l);text-decoration:none;font-weight:700;border-bottom:1px solid rgba(201,162,39,.4)}
+  footer{margin-top:30px;text-align:center;color:#5C574F;font-size:11.5px;line-height:1.9}
+
+  .wx-mask{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);
+    z-index:99;padding:26px;align-items:flex-start;justify-content:center;
+  }
+  .wx-mask.on{display:flex}
+  .wx-box{
+    background:var(--paper);color:#231F1A;border-radius:18px;
+    padding:26px 22px;max-width:340px;margin-top:38px;text-align:center;
+  }
+  .wx-box .arw{font-size:34px;line-height:1;margin-bottom:12px}
+  .wx-box h3{font-size:16.5px;margin-bottom:10px}
+  .wx-box p{font-size:13.5px;line-height:1.7;color:#5A5147}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img class="icon" src="../icons/icon-192.png" alt="日盈" />
+    <h1>日盈</h1>
+    <div class="sub">只填生活费 · 每天净赚 · 积少成多</div>
+    <div class="badges">
+      <span class="badge">安卓 7.0+</span>
+      <span class="badge">v2.6.1</span>
+      <span class="badge">346 KB</span>
+      <span class="badge">零联网权限</span>
+    </div>
+  </div>
+
+  <a class="btn-dl" id="dlBtn" href="../dl/riying-2.6.1.apk" download="日盈_v2.6.1.apk">
+    ⬇️ 下载日盈（正式版）
+  </a>
+  <div class="meta">已数字签名 · 无广告 · 不联网 · 账目只存本机</div>
+
+  <div class="card">
+    <h2>📲 小米 / 红米 安装步骤</h2>
+    <ol class="steps">
+      <li>点上面的按钮下载，完成后在<b>通知栏</b>或<b>「文件管理 → 下载」</b>里点击 apk 文件。</li>
+      <li>系统提示「禁止安装未知来源应用」→ 点 <b>「设置」→ 允许来自此来源</b>，再返回继续安装。</li>
+      <li>如果提示<b>「应用未经安全检测」</b>或按钮是灰的：去「设置 → 应用设置 → <b>纯净模式</b>」关闭，然后重新安装。</li>
+    </ol>
+    <div class="tip">
+      <b>为什么要关纯净模式？</b>小米的纯净模式只允许装应用商店里的软件。日盈是个人签名的小软件，不在商店里，手动放行一次即可。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚡ 付款感应记账（安卓独享）</h2>
+    <ol class="steps" style="counter-reset:none">
+      <li>安装后进「我的 → 智能记账与提醒设置」开启<b>付款感应</b>。</li>
+      <li>系统会带你去开<b>「通知使用权」</b>——必须由你亲手开启，这是安卓的安全要求，日盈只提取金额数字，不读你的聊天内容。</li>
+      <li>之后每次微信/支付宝付款，日盈会<b>自动弹出确认卡</b>，一键入账。晚间还有定时提醒帮你收尾。</li>
+    </ol>
+    <div class="tip">
+      <b>隐私承诺：</b>金额解析全部在手机本地完成，商户名与卡号尾号自动脱敏，任何数据都不上传。验证码类通知直接拦截。
+    </div>
+  </div>
+
+  <div class="alt">
+    <p>iPhone 用户 & 不想装 APK？<br>
+      <a href="../index.html">打开网页版 →</a>
+    </p>
+  </div>
+
+  <footer>
+    个人自制 · 仅供自己和朋友使用<br>
+    © 2026 日盈
+  </footer>
+</div>
+
+<div class="wx-mask" id="wxMask">
+  <div class="wx-box">
+    <div class="arw">↗</div>
+    <h3>请用浏览器打开</h3>
+    <p>微信里不能直接下载安装包。<br>请点右上角「···」→ <b>在浏览器打开</b>，再点下载按钮。</p>
+  </div>
+</div>
+
+<script>
+  if (/MicroMessenger/i.test(navigator.userAgent)) {
+    var m = document.getElementById('wxMask');
+    m.classList.add('on');
+    m.addEventListener('click', function () { m.classList.remove('on'); });
+    document.getElementById('dlBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      m.classList.add('on');
+    });
+  }
+</script>
+</body>
+</html>
