@@ -1,6 +1,6 @@
 {
-  "version": "2.6.1",
-  "versionCode": 15,
-  "notes": "检查更新源切到 GitHub Pages；其余同 2.6.0",
+  "version": "2.6.2",
+  "versionCode": 16,
+  "notes": "性能优化：滚动更顺（硬币动画 30fps、只画可见区域、去掉常驻模糊与无限动画）",
   "url": "https://zephaniah-zeph.github.io/riying/download/"
 }
